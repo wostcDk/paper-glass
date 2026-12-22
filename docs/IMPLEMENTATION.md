@@ -87,7 +87,7 @@
   - 打开方式：按钮、`/`、`Ctrl/⌘ K`；焦点进入输入框；Esc 关闭并还原焦点；背景滚动锁定；Tab 焦点循环。
   - 空查询：manifest 最近 5 条。
   - 非空查询：先用 manifest 立即显示标题/摘要/标签匹配（避免冷 CDN 下等待 Pagefind），同时动态 `import(<base>pagefind/pagefind.js)` → `init()` → `search(q)` → `data()`；Pagefind 返回后替换为全文结果 + 高亮摘要，并追加 manifest 中匹配的静态页面（日记/随笔/笔记/关于/分类/记录等）。
-  - Pagefind 会在空闲时（`requestIdleCallback`，或 2.2s 兜底）预加载，也会在鼠标悬停/聚焦搜索按钮时提前加载；首次打开弹层即开始加载。线上实测冷启动首次 Pagefind 搜索约 7s（GitHub Pages CDN + wasm/index 下载），预加载 + manifest 即时结果使输入后立刻有结果、全文结果随后替换；本地 <1s。
+  - Pagefind 会在空闲时（`requestIdleCallback`，或 2.2s 兜底）预加载，也会在鼠标悬停/聚焦搜索按钮时提前加载；首次打开弹层即开始加载。线上优化前冷启动首次 Pagefind 搜索约 7s（GitHub Pages CDN + wasm/index 下载）；加入 manifest 即时结果 + 空闲预热后复测：输入「极简」约 **0.17s** 出现 manifest 结果、约 **2.7s** 被 Pagefind 全文高亮结果替换；本地 <1s。 
   - 生产构建外（如 dev）或 Pagefind 不可用时，自动回退到 manifest 子串搜索。
   - Pagefind 返回的 URL 会按 `base` 归一化；已用子路径构建验证。
 - **文章 Hub**：服务端输出全部 24 条 `.article-row`（带 `data-entry-type/category/tags`）；`main.js` 从 DOM 读取、生成类型 Tab / 分类 Chip（动态计数）、筛选、8 条/页分页、空状态、active tag、URL 同步（`history.replaceState`）。在脚本启动前，CSS 先隐藏第 9 条以后，避免闪现；无 JS 时全部 24 条可见。
@@ -143,7 +143,7 @@
 - 子路径：`BASE_PATH=/paper-glass/ SITE_URL=https://your-name.github.io pnpm build` 后，`BASE_PATH=/paper-glass/ pnpm test:qa` 同样 **227 项全部通过**；首页/文章/详情/记录 200、CSS 生效、封面前缀正确、导航前缀正确、Pagefind 搜索命中且结果 URL 带 `/paper-glass/`、canonical 正确；0 错误。随后已恢复默认 `/` 构建并复跑 227 项通过。
 - 视觉：`docs/implementation/screenshots/` 44 张（1440 亮/暗、390 移动、搜索、下拉、代码块、记录页各状态、项目详情、404）。
 - GitHub 合并：fixture 验证通过并移除；随后抓取 `wostcDk` 真实快照（2 个活跃日 / 2 次贡献）并提交，2026 统计 24/24/3/4，2026-12-17 与 2026-12-22 在热力图可见（12.17 使 12.16–12.18 形成连续 3 天）；QA 的动态统计断言已改为读取页面数据，227 项通过。
-- 线上部署（2026-12-22）：GitHub Actions 运行 `51058691088` success；`https://wostcdk.github.io/paper-glass/` 及首页/文章/详情/记录/分类/项目/归档/标签/关于全部 200；线上 Chrome 验证 canonical（`https://wostcdk.github.io/paper-glass/`）、统计 24/24/3/4、2026 汇总「共 24 次活跃 · 24 天有记录」、下拉菜单、写作筛选（日记 7 条）、移动菜单（10 个子链接）、390px 无横向溢出、0 console/page/request 错误。冷启动搜索延迟与优化见 §5。
+- 线上部署（2026-12-22）：GitHub Actions 运行 `51058691088`、`51060394024` 均 success；`https://wostcdk.github.io/paper-glass/` 及首页/文章/详情/记录/分类/项目/归档/标签/关于全部 200；线上 Chrome 验证 canonical（`https://wostcdk.github.io/paper-glass/`）、统计 24/24/3/4、2026 汇总「共 24 次活跃 · 24 天有记录」、下拉菜单、写作筛选（日记 7 条）、移动菜单（10 个子链接）、390px 无横向溢出、0 console/page/request 错误。线上额外验证：RSS 内链接带 `/paper-glass/`、robots 指向 sitemap、缺失路径返回自定义 404（HTTP 404 + 页面标题「页面不存在」）、搜索结果点击进入正确文章；搜索延迟与优化见 §5。
 
 ## 10. 已知限制 / 后续
 

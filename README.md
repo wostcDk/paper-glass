@@ -169,7 +169,7 @@ pnpm test:qa
 
 1. 目标仓库：<https://github.com/wostcDk/paper-glass>；`main` 已就绪。
 2. Settings → Pages → **Build and deployment → Source 选择 GitHub Actions**（已启用）。
-3. 首次 Actions 运行（`Deploy to GitHub Pages`）已成功：构建 → QA（227 项）→ 上传 → 部署。
+3. Actions 运行（`Deploy to GitHub Pages`）已多次成功：构建 → QA（227 项）→ 上传 → 部署（首次 `51058691088`，搜索优化与文档更新后 `51060394024`）。
 
 **线上地址**：<https://wostcdk.github.io/paper-glass/>
 
