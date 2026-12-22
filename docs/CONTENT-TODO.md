@@ -56,10 +56,10 @@
 ## E. 开源与部署
 
 - [x] 创建 GitHub 仓库：<https://github.com/wostcDk/paper-glass>（空仓库，`main`）
-- [ ] 推送 `main` 分支（需要仓库 Contents 写权限；当前 token 只读）
-- [x] Settings → Pages → Source 选 **GitHub Actions**（已启用；等待首次部署）
+- [x] 推送 `main` 分支（通过 GitHub API 推送；远程初始提交 `daf23c2` → 站点提交 `60903b7`）
+- [x] Settings → Pages → Source 选 **GitHub Actions**（已启用）
 - [ ] 如需自定义域名 / 非标准路径：设置 Actions variables `SITE_URL`、`BASE_PATH`
-- [ ] 首次上线后检查 `https://…` 的首页、文章、搜索、RSS、sitemap、404
+- [x] 首次上线成功（Actions 运行 `51058691088`）；检查首页、文章、搜索、记录、RSS、sitemap、移动端；线上地址 <https://wostcdk.github.io/paper-glass/>
 - [ ] 仓库描述 / topics / About 链接；确认 LICENSE、THIRD_PARTY_NOTICES 可见
 - [ ] 可选：替换 `siteConfig` 中书签/邮箱等真实联系方式，再公开
 

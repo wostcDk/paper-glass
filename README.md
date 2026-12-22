@@ -2,9 +2,10 @@
 
 一个黑白极简、带 Apple 界面气质的个人网站：内容像纸，界面像玻璃。以 [CuteLeaf/Firefly](https://github.com/CuteLeaf/Firefly) 为上游参考与内容架构灵感，采用 **Astro 7 静态站点**重新实现，不继承 Firefly 的 ACG 外观、Swup 或重型挂件。
 
-> **当前状态：v2 设计已确认并完成正式实现。**  
+> **当前状态：v2 已完成实现并上线 🎉 → <https://wostcdk.github.io/paper-glass/>**  
 > 文章 / 随笔 / 日记 / 笔记、分类、标签、归档、下拉导航、日历、GitHub 风格活跃热力图、Pagefind 中文全文搜索均已落地。  
-> 本地实现、测试、GitHub 贡献抓取与仓库准备均已完成；GitHub Pages 已启用（GitHub Actions），但**远程仓库 `wostcDk/paper-glass` 目前还是空的，尚未推送**（提供的只读 token 可以读取贡献，但不能写仓库）。推送还需要一个带 Contents + Workflows 写权限的 token；所有姓名、项目、文章、图片和经历仍是示例占位，上线前请替换。
+> 仓库：<https://github.com/wostcDk/paper-glass>；GitHub Actions 自动构建 + QA + 部署成功。  
+> **所有姓名、项目、文章、图片和经历仍是示例占位**，公开分享前请替换为真实资料（见 `docs/CONTENT-TODO.md`）。
 
 ![首页 · 亮色](docs/implementation/screenshots/home-desktop-light.png)
 
@@ -166,9 +167,11 @@ pnpm test:qa
 
 仓库已包含 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)：push 到 `main` 后安装依赖 → 构建（含 Pagefind）→ 跑 QA → 上传并部署到 GitHub Pages。
 
-1. 目标仓库已创建：<https://github.com/wostcDk/paper-glass>（空仓库，默认分支 `main`）；将本仓库推到 `main`。
-2. Settings → Pages → **Build and deployment → Source 选择 GitHub Actions**（一次即可）。
-3. 等待 Actions 的 “Deploy to GitHub Pages” 完成；地址通常是 `https://<username>.github.io/<repo>/`。
+1. 目标仓库：<https://github.com/wostcDk/paper-glass>；`main` 已就绪。
+2. Settings → Pages → **Build and deployment → Source 选择 GitHub Actions**（已启用）。
+3. 首次 Actions 运行（`Deploy to GitHub Pages`）已成功：构建 → QA（227 项）→ 上传 → 部署。
+
+**线上地址**：<https://wostcdk.github.io/paper-glass/>
 
 工作流会自动设置：
 
@@ -176,8 +179,7 @@ pnpm test:qa
 - 使用自定义域名或其它部署根路径时，在仓库 **Settings → Variables → Actions** 设置 `SITE_URL`（如 `https://your-domain.com`）和 `BASE_PATH`（一般 `/`）。同时在该处配置 `GITHUB_USERNAME` 并添加 secret `GH_ACTIVITY_TOKEN` 即可启用真实 GitHub 贡献。
 - 如果部署到 Cloudflare Pages / Vercel：构建命令 `pnpm build`，输出目录 `dist`，并设置 `SITE_URL` / `BASE_PATH` 环境变量。
 
-> 目标仓库：<https://github.com/wostcDk/paper-glass>；上线后的 GitHub Pages 地址：<https://wostcDk.github.io/paper-glass/>。  
-> 当前阻塞：只读 token 不能写仓库（Contents 写测试返回 403），本机到 `github.com:443` 的 git 传输也被网络重置；需要带 `Contents: Read and write` + `Workflows: Read and write` 权限的 token 后通过 GitHub API 推送（Pages 已启用）。本地也可以把写 token 放到 `.env` 的 `GITHUB_PUSH_TOKEN=`，与只读热力图 token 分开保存。
+> 说明：本机到 `github.com:443` 的 git HTTPS 传输会被网络重置，因此首次上线通过 GitHub REST API（Git Data）推送（远程初始提交 `daf23c2`、站点提交 `60903b7`），之后由 Actions 正常部署；日常更新直接 push 到 `main` 即可。写 token 只保存在本机 `.env`（已 gitignore），不会进入仓库。
 
 ## 文档
 

@@ -196,6 +196,9 @@ try {
     check(await page.evaluate(() => document.activeElement?.matches("[data-search-input]")), "search: input focused");
     check((await page.locator(".search-result").count()) === 5, "search: empty query shows five suggestions");
     await clickSearchAndWait(page, "极简");
+    await page
+      .waitForFunction(() => document.querySelectorAll(".search-result-meta mark").length > 0, null, { timeout: 8000 })
+      .catch(() => {});
     check((await page.locator(".search-result").count()) >= 1, "search: Chinese keyword 极简 returns results");
     check((await page.locator(".search-result-meta mark").count()) >= 1, "search: Pagefind highlights Chinese matches");
     await clickSearchAndWait(page, "日记");

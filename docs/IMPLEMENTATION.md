@@ -8,8 +8,8 @@
 - **技术栈**：Astro 7.4.13 静态输出 + TypeScript + 原生 CSS/JS + Pagefind 1.6 + Shiki（Astro 内置）+ Pagefind 搜索；无 React / Svelte / Swup / Tailwind 运行时。
 - **内容**：`writing` 与 `projects` 两个 content collections，使用 Astro content layer（`glob` loader）。24 篇写作 + 3 个项目为**示例占位**。
 - **构建**：`pnpm build` = `astro build && pagefind --site dist`；36 个页面、Pagefind 27 个正文页。
-- **部署**：GitHub Pages Actions（`.github/workflows/deploy.yml`），自动处理用户站/项目站 `base`；已本地验证子路径构建。
-- **状态**：本地实现、测试、截图、文档、许可证、CI 工作流均完成；已获取目标仓库 `wostcDk/paper-glass`（空）与用于热力图的只读用户 token；**GitHub Pages 已启用（Source: GitHub Actions，地址 https://wostcdk.github.io/paper-glass/），GitHub 推送与首次部署仍待仓库写权限**（只读 token 的 blob 写入返回 403，且本机 git HTTPS 到 github.com 被网络重置）。
+- **部署**：GitHub Pages Actions（`.github/workflows/deploy.yml`），自动处理用户站/项目站 `base`；已本地验证子路径构建并完成线上部署。
+- **状态**：**已上线** → <https://wostcdk.github.io/paper-glass/>（仓库 <https://github.com/wostcDk/paper-glass>，Pages Source: GitHub Actions）。首次部署工作流运行 `51058691088` 成功（build → QA 227 项 → Configure Pages → deploy）；线上页面、搜索、热力图与移动端均已验收。因本机 git HTTPS 到 github.com 会被重置，推送走 GitHub REST API（Git Data）；本地 git 保留完整开发提交历史，远程为 API 生成的初始提交 + 站点提交 + 后续提交。
 
 ## 2. 路由与页面
 
@@ -86,7 +86,8 @@
 - **搜索**：
   - 打开方式：按钮、`/`、`Ctrl/⌘ K`；焦点进入输入框；Esc 关闭并还原焦点；背景滚动锁定；Tab 焦点循环。
   - 空查询：manifest 最近 5 条。
-  - 非空查询：动态 `import(<base>pagefind/pagefind.js)` → `init()` → `search(q)` → `data()`；显示 Pagefind 高亮摘要；再追加 manifest 中匹配的静态页面（日记/随笔/笔记/关于/分类/记录等）。
+  - 非空查询：先用 manifest 立即显示标题/摘要/标签匹配（避免冷 CDN 下等待 Pagefind），同时动态 `import(<base>pagefind/pagefind.js)` → `init()` → `search(q)` → `data()`；Pagefind 返回后替换为全文结果 + 高亮摘要，并追加 manifest 中匹配的静态页面（日记/随笔/笔记/关于/分类/记录等）。
+  - Pagefind 会在空闲时（`requestIdleCallback`，或 2.2s 兜底）预加载，也会在鼠标悬停/聚焦搜索按钮时提前加载；首次打开弹层即开始加载。线上实测冷启动首次 Pagefind 搜索约 7s（GitHub Pages CDN + wasm/index 下载），预加载 + manifest 即时结果使输入后立刻有结果、全文结果随后替换；本地 <1s。
   - 生产构建外（如 dev）或 Pagefind 不可用时，自动回退到 manifest 子串搜索。
   - Pagefind 返回的 URL 会按 `base` 归一化；已用子路径构建验证。
 - **文章 Hub**：服务端输出全部 24 条 `.article-row`（带 `data-entry-type/category/tags`）；`main.js` 从 DOM 读取、生成类型 Tab / 分类 Chip（动态计数）、筛选、8 条/页分页、空状态、active tag、URL 同步（`history.replaceState`）。在脚本启动前，CSS 先隐藏第 9 条以后，避免闪现；无 JS 时全部 24 条可见。
@@ -142,16 +143,18 @@
 - 子路径：`BASE_PATH=/paper-glass/ SITE_URL=https://your-name.github.io pnpm build` 后，`BASE_PATH=/paper-glass/ pnpm test:qa` 同样 **227 项全部通过**；首页/文章/详情/记录 200、CSS 生效、封面前缀正确、导航前缀正确、Pagefind 搜索命中且结果 URL 带 `/paper-glass/`、canonical 正确；0 错误。随后已恢复默认 `/` 构建并复跑 227 项通过。
 - 视觉：`docs/implementation/screenshots/` 44 张（1440 亮/暗、390 移动、搜索、下拉、代码块、记录页各状态、项目详情、404）。
 - GitHub 合并：fixture 验证通过并移除；随后抓取 `wostcDk` 真实快照（2 个活跃日 / 2 次贡献）并提交，2026 统计 24/24/3/4，2026-12-17 与 2026-12-22 在热力图可见（12.17 使 12.16–12.18 形成连续 3 天）；QA 的动态统计断言已改为读取页面数据，227 项通过。
+- 线上部署（2026-12-22）：GitHub Actions 运行 `51058691088` success；`https://wostcdk.github.io/paper-glass/` 及首页/文章/详情/记录/分类/项目/归档/标签/关于全部 200；线上 Chrome 验证 canonical（`https://wostcdk.github.io/paper-glass/`）、统计 24/24/3/4、2026 汇总「共 24 次活跃 · 24 天有记录」、下拉菜单、写作筛选（日记 7 条）、移动菜单（10 个子链接）、390px 无横向溢出、0 console/page/request 错误。冷启动搜索延迟与优化见 §5。
 
 ## 10. 已知限制 / 后续
 
-- **GitHub 推送与 Pages 上线尚未完成**：目标仓库 <https://github.com/wostcDk/paper-glass> 已创建但仍为空；Pages 已启用（GitHub Actions，首次部署后会出现在 https://wostcdk.github.io/paper-glass/）。用户提供的只读 token 只能读取贡献（用于热力图，已抓取公开快照），无法写入仓库（GitHub API `POST /git/blobs` 返回 403）。本机 `git push` 到 `github.com:443` 被连接重置，因此需要一个新的写 token：`Contents: Read and write` + `Workflows: Read and write`（要提交 `.github/workflows/deploy.yml`），放到 `.env` 的 `GITHUB_PUSH_TOKEN=`；之后用 GitHub API 推送并触发部署。
+- **上线已完成**：<https://wostcdk.github.io/paper-glass/>；后续推送到 `main` 即自动触发构建 + QA + 部署。
+- **本地发布通道**：本机 `git push` 到 `github.com:443` 被网络重置，首次上线用 GitHub API（Git Data）推送；后续更新如遇同样问题可继续用本地 `.research/push-api.mjs`（需 `.env` 的 `GITHUB_PUSH_TOKEN` 或写权限 `GITHUB_TOKEN`）或在本机用 GitHub Desktop 推送。写 token 仅保存在本机 `.env`（已 gitignore）；只读 token 已在聊天中公开过，上线后建议轮换。
 - 所有个人资料、内容、项目、图片是占位；上线前替换（`docs/CONTENT-TODO.md`）。
 - 热力图/日历由客户端渲染；禁用 JS 时统计可见但图与日历为空（列表 URL 等仍是静态 HTML）。
 - 独立静态筛选页（`/diary/` 等）未生成；见 §8。
 - 搜索 Pagefind 中文依赖 `force_language: zh` 与词典；生僻词可能退化为单字匹配；页面结果由 manifest 补充，未做相关度融合排序。
 - 未做评论、访问统计、相册、友链、多语言、文章密码、搜索同义词；当前均为默认关闭/未包含。
-- 未在真实移动设备/Safari 上人工验收；已用 Chrome headless 覆盖 390 / 820 / 1440、暗色与减少动画场景。
+- 未在真实移动设备/Safari 上人工验收；已用 Chrome headless（本地 + 线上）覆盖 390 / 820 / 1440、暗色与减少动画场景。
 - 要自动刷新 GitHub 数据时，Actions 中默认 `GITHUB_TOKEN` 不足以读取贡献，需要配置 `GH_ACTIVITY_TOKEN` secret（或手动刷新并提交快照）；当前已提交的快照不依赖该 secret。
 - 依赖审计 / Lighthouse 尚未在线上跑最终报告；可上线后补测并归档。
 

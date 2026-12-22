@@ -343,6 +343,10 @@ async function loadPagefind() {
   return pagefindPromise;
 }
 
+function prefetchPagefind() {
+  loadPagefind();
+}
+
 function normalizeSearchUrl(url) {
   if (!url) return "#";
   if (/^https?:/.test(url)) return url;
@@ -423,8 +427,19 @@ async function runSearch(query) {
     return;
   }
 
+  // Instant, cheap results from the manifest (titles / descriptions / tags).
+  // Pagefind later replaces them with full-text hits and highlighted excerpts.
+  // On slow networks (or a cold CDN) this avoids showing the previous "最近"
+  // list or an empty state while the index is still loading.
+  const local = manifest ? localSearch(manifest, normalized) : [];
+  if (seq === searchSeq) {
+    if (local.length) renderSearchResults(local, "搜索结果");
+    else if (manifest && searchResults) searchResults.innerHTML = '<div class="search-empty">正在搜索…</div>';
+  }
+
   // Pagefind indexes the article bodies in the production build.
   const pagefind = await loadPagefind();
+  if (seq !== searchSeq) return;
   if (pagefind && manifest) {
     try {
       const search = await pagefind.search(normalized);
@@ -450,7 +465,7 @@ async function runSearch(query) {
   }
 
   if (seq !== searchSeq) return;
-  renderSearchResults(manifest ? localSearch(manifest, normalized) : [], "搜索结果");
+  if (!local.length) renderSearchResults([], "搜索结果");
 }
 
 function openSearch() {
@@ -478,8 +493,20 @@ function closeSearch(restoreFocus = true) {
   if (restoreFocus && lastFocused instanceof HTMLElement) lastFocused.focus({ preventScroll: true });
 }
 
-$$("[data-search-open]").forEach((button) => button.addEventListener("click", openSearch));
+$$("[data-search-open]").forEach((button) => {
+  button.addEventListener("click", openSearch);
+  button.addEventListener("pointerenter", prefetchPagefind, { once: true });
+  button.addEventListener("focus", prefetchPagefind, { once: true });
+});
 $$("[data-search-close]").forEach((button) => button.addEventListener("click", () => closeSearch()));
+
+// Warm the index during idle time so the first search is fast without blocking
+// first paint. Failed loads are harmless and fall back to the manifest.
+if ("requestIdleCallback" in window) {
+  window.requestIdleCallback(prefetchPagefind, { timeout: 3500 });
+} else {
+  window.setTimeout(prefetchPagefind, 2200);
+}
 
 if (searchInput) {
   let inputTimer = null;
