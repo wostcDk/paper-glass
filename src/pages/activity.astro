@@ -1,0 +1,65 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import HeatmapCard from "@components/HeatmapCard.astro";
+import CalendarCard from "@components/CalendarCard.astro";
+import ArchiveRow from "@components/ArchiveRow.astro";
+import Icon from "@components/Icon.astro";
+import { withBase } from "@/lib/url";
+import { getWritingEntries, getWritingSummaries } from "@/lib/content";
+import { buildActivityData } from "@/lib/activity";
+import { loadGithubActivity } from "@/lib/github";
+
+const entries = await getWritingEntries();
+const summaries = getWritingSummaries(entries);
+const activity = buildActivityData(summaries, await loadGithubActivity());
+const stats = [
+  { value: activity.stats.published, label: "已发布记录" },
+  { value: activity.stats.activeDays, label: "活跃天数" },
+  { value: activity.stats.longest, label: "最长连续" },
+  { value: activity.stats.categories, label: "覆盖分类" }
+];
+const recent = summaries.slice(0, 5);
+---
+
+<BaseLayout
+  title="记录"
+  description="记录 — 活跃热力图、日历与写作统计。"
+  pageData={{ activity }}
+>
+  <section class="page-head container">
+    <h1 class="page-title">记录<span class="full-stop">。</span></h1>
+  </section>
+
+  <div class="container activity-page">
+    <div class="stat-grid" id="stats">
+      {stats.map((item) => (
+        <div class="stat-card glass">
+          <strong class="stat-value">{item.value}</strong>
+          <span class="stat-label">{item.label}</span>
+        </div>
+      ))}
+    </div>
+
+    <section class="activity-block" id="heatmap" aria-label="活跃热力图">
+      <HeatmapCard year={activity.latestYear} />
+    </section>
+
+    <div class="activity-two-col">
+      <section class="activity-block" id="calendar" aria-label="日历">
+        <CalendarCard />
+      </section>
+
+      <section class="activity-recent glass" aria-labelledby="recent-title">
+        <div class="rail-head">
+          <h2 class="rail-title" id="recent-title">最近发布</h2>
+          <a class="rail-link" href={withBase("/archive/")}>全部归档 <Icon name="arrowRight" strokeWidth={1.8} /></a>
+        </div>
+        <div class="recent-list">
+          {recent.map((entry) => (
+            <ArchiveRow title={entry.title} url={entry.url} date={entry.date} typeLabel={entry.typeLabel} />
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

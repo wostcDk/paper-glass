@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f3f5" />
+    <meta name="description" content="把复杂留给自己，把简单留给用户 — 关于克制、默认值与好设计。设计预览，文章内容为示例占位。" />
+    <title>把复杂留给自己，把简单留给用户 — 你的名字</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      document.documentElement.classList.add("has-js");
+      (function () {
+        try {
+          var k = "paper-glass-theme";
+          var s = localStorage.getItem(k);
+          var t = s === "light" || s === "dark" ? s : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.dataset.theme = t;
+        } catch (e) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body class="page-post" data-nav="writing">
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient-orb orb-a"></span>
+      <span class="ambient-orb orb-b"></span>
+    </div>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="reading-progress" data-reading-progress aria-hidden="true"></div>
+
+    <div data-site-header></div>
+
+    <main id="main">
+      <article>
+        <header class="article-head">
+          <a class="back-link" href="writing.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            文章
+          </a>
+          <h1>把复杂留给自己，把简单留给用户</h1>
+          <p class="article-deck">关于克制、默认值与好设计：为什么真正困难的工作，是让一切看起来毫不费力。</p>
+          <div class="meta-line">
+            <span class="entry-type">文章</span><span class="dot"></span>
+            <span>设计</span><span class="dot"></span>
+            <time datetime="2026-12-18">2026.12.18</time><span class="dot"></span>
+            <span>8 分钟阅读</span>
+          </div>
+        </header>
+
+        <figure class="article-cover reveal">
+          <div class="cover-frame glass">
+            <img src="assets/covers/cover-folds.svg" alt="黑白抽象折面封面" width="1600" height="1000" />
+          </div>
+        </figure>
+
+        <div class="article-layout container">
+          <div class="article-body">
+            <details class="toc-mobile glass">
+              <summary>
+                目录
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </summary>
+              <div class="toc-links">
+                <a href="#quiet">好的界面，先学会安静</a>
+                <a href="#defaults">三个克制的默认值</a>
+                <a href="#complexity">把复杂留在背后</a>
+                <a href="#simple">简单，是一种长期主义</a>
+              </div>
+            </details>
+
+            <p>我们常常把“做加法”当作进步：更多功能、更多选项、更多入口。但一个产品真正变得好用，往往发生在相反的时刻——有人决定删掉什么。</p>
+
+            <h2 id="quiet">好的界面，先学会安静</h2>
+            <p>安静不是空白，也不是把所有东西都涂成灰色。安静是一种秩序：该出现的内容在正确的时间出现，其余的部分退到后面。</p>
+            <p>打开一个页面时，用户首先应该感受到的是内容，而不是设计者花了多少心思。导航、装饰、动效，都应该为内容让路。它们存在，但不喧宾夺主。</p>
+            <blockquote>设计不是装饰，而是把复杂的事情理清楚。</blockquote>
+            <p>这也是为什么“少”从来不是目的。删掉一个按钮很容易，难的是让留下的每一个元素都恰好承担它应该承担的工作。</p>
+
+            <h2 id="defaults">三个克制的默认值</h2>
+            <p>“默认值”是产品里最被低估的设计。大多数用户不会打开设置页，他们看到什么，就会接受什么。</p>
+            <ul>
+              <li><strong>先给一个答案。</strong>把最常用的选择放在最前面，让想深入的人再去找。</li>
+              <li><strong>少问一个问题。</strong>能在后台解决的，就不要让用户在前台做决定。</li>
+              <li><strong>允许后悔。</strong>重要的操作可以撤回，而不是靠弹窗反复确认。</li>
+            </ul>
+            <h3>让内容自己说话</h3>
+            <p>当默认值足够好时，设置项会自然变少；当信息层级足够清晰时，引导文案也会变短。很多“用户不会用”的问题，其实是设计者在替用户做太多决定。</p>
+            <p>留白、字号、间距，都是无声的说明。它们不写一句话，却能让人一眼知道先看哪里、再看哪里。好的排版不是把文字摆满，而是替读者安排好注意力。</p>
+
+            <h2 id="complexity">把复杂留在背后</h2>
+            <p>我们在代码里处理过的边界情况，用户不需要看见。透明玻璃之所以看起来轻盈，是因为背后有恰到好处的模糊与对比。</p>
+            <div class="code-block">
+              <div class="code-head">
+                <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="code-lang">css</span>
+                <button class="copy-btn" type="button" data-copy aria-label="复制代码">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                  <span data-copy-label>复制</span>
+                </button>
+              </div>
+              <pre><code><span class="tok-com">/* 只给少数表面使用玻璃 */</span>
+<span class="tok-sel">.glass-card</span> <span class="tok-punc">{</span>
+  <span class="tok-prop">background</span><span class="tok-punc">:</span> <span class="tok-val">linear-gradient(</span>
+    <span class="tok-val">145deg, rgba(255, 255, 255, 0.8),</span>
+    <span class="tok-val">rgba(255, 255, 255, 0.5)</span>
+  <span class="tok-val">)</span><span class="tok-punc">;</span>
+  <span class="tok-prop">border</span><span class="tok-punc">:</span> <span class="tok-val">1px solid rgba(255, 255, 255, 0.88)</span><span class="tok-punc">;</span>
+  <span class="tok-prop">backdrop-filter</span><span class="tok-punc">:</span> <span class="tok-val">blur(26px) saturate(135%)</span><span class="tok-punc">;</span>
+  <span class="tok-prop">box-shadow</span><span class="tok-punc">:</span>
+    <span class="tok-val">inset 0 1px 0 rgba(255, 255, 255, 0.92),</span>
+    <span class="tok-val">0 24px 64px -32px rgba(15, 15, 18, 0.24)</span><span class="tok-punc">;</span>
+<span class="tok-punc">}</span></code></pre>
+            </div>
+            <p>这段样式并不复杂，但它包含了几个重要的决定：只给少数表面使用玻璃材质；边框要足够亮，让卡片有清晰的轮廓；阴影要柔，不要像一层脏东西贴在页面上。</p>
+            <p>当背景本身很干净时，玻璃并不需要很重。真正让界面显得通透的，是内容的清晰，而不是模糊得有多厉害。</p>
+
+            <h2 id="simple">简单，是一种长期主义</h2>
+            <p>把东西做简单，不等于把工作变少。它意味着你需要在无数个看起来都可以的选项里，反复问自己：这个真的需要吗？</p>
+            <p>下次开始一个项目时，不妨先写一份“不做什么”的清单。你会惊讶地发现，真正重要的东西，往往只需要很小的空间。</p>
+
+            <div class="article-tags" aria-label="文章标签">
+              <a class="tag" href="writing.html?tag=设计">设计</a>
+              <a class="tag" href="writing.html?tag=产品">产品</a>
+              <a class="tag" href="writing.html?tag=克制">克制</a>
+            </div>
+          </div>
+
+          <aside class="article-aside">
+            <nav class="toc glass" aria-label="文章目录">
+              <div class="toc-title">目录</div>
+              <a href="#quiet" class="is-active">好的界面，先学会安静</a>
+              <a href="#defaults">三个克制的默认值</a>
+              <a href="#complexity">把复杂留在背后</a>
+              <a href="#simple">简单，是一种长期主义</a>
+            </nav>
+          </aside>
+        </div>
+
+        <nav class="post-nav reveal" aria-label="相邻文章">
+          <a class="post-nav-card post-nav-card--prev glass" href="post.html">
+            <span class="post-nav-label">上一篇</span>
+            <span class="post-nav-title">我如何搭建这个网站：从 Firefly 到黑白极简</span>
+            <span class="text-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              阅读文章
+            </span>
+          </a>
+          <a class="post-nav-card post-nav-card--next glass" href="post.html">
+            <span class="post-nav-label">下一篇</span>
+            <span class="post-nav-title">留白不是空，是呼吸</span>
+            <span class="text-link">
+              阅读文章
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <div data-site-footer></div>
+
+    <div data-site-search></div>
+
+    <script src="assets/data.js"></script>
+    <script src="assets/chrome.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>

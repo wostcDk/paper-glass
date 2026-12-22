@@ -1,0 +1,32 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ArchiveRow from "@components/ArchiveRow.astro";
+import { getWritingEntries, getYearGroups, getWritingSummaries } from "@/lib/content";
+
+const entries = await getWritingEntries();
+const groups = getYearGroups(entries);
+const summaryById = new Map(getWritingSummaries(entries).map((summary) => [summary.id, summary]));
+---
+
+<BaseLayout title="归档" description="归档 — 按时间查看全部文章、日记、随笔与笔记。">
+  <section class="page-head container">
+    <h1 class="page-title">归档<span class="full-stop">。</span></h1>
+  </section>
+
+  <div class="container archive-page">
+    {groups.map((group) => (
+      <section class="archive-year" aria-label={`${group.year} 年`}>
+        <div class="archive-year-head">
+          <h2>{group.year}</h2>
+          <span>{group.entries.length} 条记录</span>
+        </div>
+        <div class="archive-rows">
+          {group.entries.map((entry) => {
+            const summary = summaryById.get(entry.id)!;
+            return <ArchiveRow title={summary.title} url={summary.url} date={summary.date} typeLabel={summary.typeLabel} />;
+          })}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

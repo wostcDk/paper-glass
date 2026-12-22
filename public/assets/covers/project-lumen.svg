@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1f1f2"/>
+      <stop offset=".55" stop-color="#dedee1"/>
+      <stop offset="1" stop-color="#c6c6cb"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f2f2f4"/>
+    </linearGradient>
+    <linearGradient id="mini" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#e9e9ec" stop-opacity=".88"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".25" cy=".12" r=".8">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="46" stdDeviation="44" flood-color="#141416" flood-opacity=".3"/>
+    </filter>
+    <filter id="shadow-sm" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#141416" flood-opacity=".24"/>
+    </filter>
+    <filter id="blur90" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="90"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#light)"/>
+  <ellipse cx="1390" cy="850" rx="420" ry="260" fill="#77777f" opacity=".35" filter="url(#blur90)"/>
+  <circle cx="162" cy="154" r="4" fill="#17171a"/>
+  <path d="M162 154 H 266" stroke="#17171a" stroke-width="1.5" stroke-opacity=".45"/>
+
+  <!-- app window -->
+  <g transform="rotate(-3 800 500)" filter="url(#shadow)">
+    <rect x="310" y="160" width="980" height="720" rx="44" fill="url(#panel)" stroke="#fff" stroke-width="2"/>
+    <circle cx="362" cy="214" r="6" fill="#c6c6cb"/>
+    <circle cx="386" cy="214" r="6" fill="#d3d3d7"/>
+    <circle cx="410" cy="214" r="6" fill="#dedee2"/>
+    <text x="464" y="222" font-family="'Inter', sans-serif" font-size="25" font-weight="650" fill="#161619" letter-spacing="-0.02em">lumen</text>
+    <circle cx="1228" cy="213" r="16" fill="#f0f0f2"/>
+    <path d="M1221 213 H1235 M1228 206 V220" stroke="#5b5b62" stroke-width="2" stroke-linecap="round"/>
+
+    <text x="384" y="342" font-family="'Noto Sans SC', 'Inter', sans-serif" font-size="64" font-weight="650" fill="#131315" letter-spacing="-0.045em">今天，想记下什么？</text>
+    <text x="386" y="392" font-family="'Inter', 'Noto Sans SC', sans-serif" font-size="21" fill="#86868d" letter-spacing=".01em">Capture it before it fades.</text>
+
+    <g>
+      <rect x="384" y="450" width="834" height="102" rx="24" fill="#f1f1f3"/>
+      <circle cx="428" cy="501" r="11" fill="#17171a"/>
+      <text x="462" y="493" font-family="'Noto Sans SC', sans-serif" font-size="25" font-weight="550" fill="#1b1b1e">把复杂留给自己，把简单留给用户</text>
+      <text x="462" y="525" font-family="'Inter', 'Noto Sans SC', sans-serif" font-size="17" fill="#8b8b92">今天 09:24 · 设计</text>
+      <path d="M1178 492 L1188 502 L1178 512" fill="none" stroke="#8e8e95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <rect x="384" y="568" width="834" height="102" rx="24" fill="#f6f6f7"/>
+      <circle cx="428" cy="619" r="9" fill="none" stroke="#8d8d94" stroke-width="2"/>
+      <text x="462" y="611" font-family="'Noto Sans SC', sans-serif" font-size="25" font-weight="500" fill="#28282c">读完《设计中的设计》</text>
+      <text x="462" y="643" font-family="'Inter', 'Noto Sans SC', sans-serif" font-size="17" fill="#9a9aa1">昨天 22:10 · 阅读</text>
+      <path d="M1178 610 L1188 620 L1178 630" fill="none" stroke="#a3a3a9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <rect x="384" y="686" width="834" height="102" rx="24" fill="#f6f6f7"/>
+      <circle cx="428" cy="737" r="9" fill="none" stroke="#a0a0a7" stroke-width="2"/>
+      <text x="462" y="729" font-family="'Noto Sans SC', sans-serif" font-size="25" font-weight="500" fill="#333338">周末去山里走走</text>
+      <text x="462" y="761" font-family="'Inter', 'Noto Sans SC', sans-serif" font-size="17" fill="#a3a3a9">周一 18:36 · 生活</text>
+    </g>
+
+    <rect x="384" y="818" width="132" height="42" rx="21" fill="#121214"/>
+    <text x="413" y="845" font-family="'Noto Sans SC', sans-serif" font-size="17" font-weight="500" fill="#fff">+ 新笔记</text>
+    <text x="1160" y="845" text-anchor="end" font-family="'Inter', 'Noto Sans SC', sans-serif" font-size="16" fill="#9b9ba1">3 条笔记 · 已同步</text>
+  </g>
+
+  <!-- floating note -->
+  <g transform="rotate(5 1280 322)" filter="url(#shadow-sm)">
+    <rect x="1042" y="202" width="412" height="236" rx="32" fill="url(#mini)" stroke="#fff" stroke-width="2"/>
+    <text x="1082" y="274" font-family="'Noto Sans SC', sans-serif" font-size="17" fill="#8b8b92">慢一点，也没关系。</text>
+    <text x="1082" y="326" font-family="'Noto Sans SC', sans-serif" font-size="34" font-weight="600" fill="#18181b" letter-spacing="-0.03em">慢下来，</text>
+    <text x="1082" y="372" font-family="'Noto Sans SC', sans-serif" font-size="34" font-weight="600" fill="#18181b" letter-spacing="-0.03em">也是一种效率。</text>
+    <circle cx="1404" cy="256" r="5" fill="#17171a"/>
+  </g>
+
+  <rect width="1600" height="1000" filter="url(#grain)" opacity=".28" style="mix-blend-mode:multiply"/>
+</svg>

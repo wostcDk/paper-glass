@@ -1,0 +1,44 @@
+---
+import Icon from "@components/Icon.astro";
+import { TYPES } from "@/config/taxonomy";
+import { formatDate, type WritingSummary } from "@/lib/content";
+
+interface Props {
+  summary: WritingSummary;
+}
+
+const { summary } = Astro.props;
+const { id, type, typeLabel, categoryLabel, title, description, date, reading, tags, cover, url } = summary;
+const tagsAttr = tags.join("|");
+---
+
+<a
+  class="article-row"
+  href={url}
+  data-entry-id={id}
+  data-entry-type={type}
+  data-entry-category={summary.category}
+  data-entry-tags={tagsAttr}
+  data-entry-date={date}
+>
+  {cover ? (
+    <div class="article-thumb">
+      <img src={cover} alt={`${title} 的封面`} width="1600" height="1000" loading="lazy" />
+    </div>
+  ) : (
+    <div class:list={["article-thumb", "type-tile", `type-tile--${type}`]} data-type={type} aria-hidden="true">
+      <span class="type-glyph">{TYPES[type].glyph}</span>
+    </div>
+  )}
+  <div class="article-main">
+    <h2 class="article-title">{title}</h2>
+    <p class="article-excerpt">{description}</p>
+    <div class="meta-line">
+      <span class="entry-type">{typeLabel}</span><span class="dot"></span>
+      <span>{categoryLabel}</span><span class="dot"></span>
+      <time datetime={date}>{formatDate(date)}</time><span class="dot"></span>
+      <span>{reading} 分钟阅读</span>
+    </div>
+  </div>
+  <span class="round-arrow" aria-hidden="true"><Icon name="arrowUpRight" /></span>
+</a>

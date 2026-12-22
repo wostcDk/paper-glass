@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f3f5" />
+    <meta name="description" content="项目 — 你的名字的个人网站。设计预览，项目与封面均为示例占位。" />
+    <title>项目 — 你的名字</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      document.documentElement.classList.add("has-js");
+      (function () {
+        try {
+          var k = "paper-glass-theme";
+          var s = localStorage.getItem(k);
+          var t = s === "light" || s === "dark" ? s : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.dataset.theme = t;
+        } catch (e) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body class="page-projects" data-nav="projects">
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient-orb orb-a"></span>
+      <span class="ambient-orb orb-b"></span>
+    </div>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <div data-site-header></div>
+
+    <main id="main">
+      <section class="page-head container">
+        <h1 class="page-title">项目<span class="full-stop">。</span></h1>
+      </section>
+
+      <div class="container">
+        <div class="projects-grid">
+          <a class="project-card glass reveal" id="lumen" href="#lumen" aria-label="项目 Lumen">
+            <div class="project-media">
+              <img src="assets/covers/project-lumen.svg" alt="Lumen 极简笔记界面" width="1600" height="1000" />
+            </div>
+            <div class="project-body">
+              <div class="project-head">
+                <h2 class="project-title">Lumen</h2>
+                <span class="project-year">2026</span>
+              </div>
+              <p class="project-desc">一个安静的笔记应用。它不催你记录，也不替你总结，只是把想法好好地放在那里。从信息架构到界面细节，都是一次关于“少”的练习。</p>
+              <div class="project-foot">
+                <div class="tag-row"><span class="tag">产品设计</span><span class="tag">Astro</span><span class="tag">TypeScript</span></div>
+                <span class="round-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+            </div>
+          </a>
+
+          <a class="project-card glass reveal" style="--reveal-delay: 0.07s" id="mono" href="#mono" aria-label="项目 Mono">
+            <div class="project-media">
+              <img src="assets/covers/project-mono.svg" alt="Mono 单色天气界面" width="1600" height="1000" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-head">
+                <h2 class="project-title">Mono</h2>
+                <span class="project-year">2026</span>
+              </div>
+              <p class="project-desc">只保留温度与云量的天气应用。没有雷达图，没有推送轰炸，用最少的界面，读懂今天该穿什么。</p>
+              <div class="project-foot">
+                <div class="tag-row"><span class="tag">产品设计</span><span class="tag">SwiftUI</span><span class="tag">独立项目</span></div>
+                <span class="round-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+            </div>
+          </a>
+
+          <a class="project-card glass reveal" id="folio" href="#folio" aria-label="项目 Folio">
+            <div class="project-media">
+              <img src="assets/covers/project-folio.svg" alt="Folio 个人网站模板界面" width="1600" height="1000" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-head">
+                <h2 class="project-title">Folio</h2>
+                <span class="project-year">2025</span>
+              </div>
+              <p class="project-desc">为写作者做的个人站点模板。简单、快速，也足够好看；希望你把时间花在写作上，而不是折腾主题。</p>
+              <div class="project-foot">
+                <div class="tag-row"><span class="tag">Astro</span><span class="tag">开源</span><span class="tag">设计系统</span></div>
+                <span class="round-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+            </div>
+          </a>
+
+          <a class="more-card reveal" style="--reveal-delay: 0.07s" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <p class="more-title">更多项目，<br />在 GitHub 上。</p>
+              <span class="more-link">
+                前往 GitHub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <div data-site-footer></div>
+
+    <div data-site-search></div>
+
+    <script src="assets/data.js"></script>
+    <script src="assets/chrome.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>

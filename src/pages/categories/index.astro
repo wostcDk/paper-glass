@@ -1,0 +1,48 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Icon from "@components/Icon.astro";
+import { withBase } from "@/lib/url";
+import { getCategorySummaries, getWritingEntries } from "@/lib/content";
+
+const entries = await getWritingEntries();
+const categories = getCategorySummaries(entries);
+---
+
+<BaseLayout title="分类" description="分类 — 按主题浏览全部内容。">
+  <section class="page-head container">
+    <h1 class="page-title">分类<span class="full-stop">。</span></h1>
+  </section>
+
+  <div class="container">
+    <div class="category-grid">
+      {categories.map((category, index) => (
+        <a
+          class="category-card glass reveal"
+          href={withBase(`/writing/?category=${category.key}`)}
+          aria-label={`查看${category.name}分类下的 ${category.count} 条记录`}
+          style={`--reveal-delay: ${index * 0.06}s`}
+        >
+          <span class="category-glyph" aria-hidden="true">{category.glyph}</span>
+          <span class="category-body">
+            <span class="category-head">
+              <span class="category-name">{category.name}</span>
+              <span class="category-count">{category.count} 条记录</span>
+            </span>
+            <span class="category-desc">{category.desc}</span>
+            <span class="category-latest">
+              {category.latest.map((entry) => (
+                <span class="category-latest-item">
+                  <span class="category-latest-kind">{entry.typeLabel}</span>
+                  <span class="category-latest-title">{entry.title}</span>
+                </span>
+              ))}
+            </span>
+            <span class="category-foot">
+              <span class="round-arrow" aria-hidden="true"><Icon name="arrowUpRight" /></span>
+            </span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

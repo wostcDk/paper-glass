@@ -1,0 +1,54 @@
+---
+import Icon from "@components/Icon.astro";
+import { siteConfig, socialLinks } from "@/config/site";
+import { withBase } from "@/lib/url";
+
+const year = new Date().getFullYear();
+const socialHref = (href: string) => (href.startsWith("/") ? withBase(href) : href);
+const navLinks = [
+  { label: "首页", href: "/" },
+  { label: "文章", href: "/writing/" },
+  { label: "项目", href: "/projects/" },
+  { label: "记录", href: "/activity/" },
+  { label: "关于", href: "/about/" }
+];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="brand" href={withBase("/")} aria-label={`${siteConfig.title} · 首页`}>
+        <span class="brand-mark" aria-hidden="true">{siteConfig.monogram}</span>
+        <span class="brand-name">{siteConfig.title}</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+      </a>
+
+      <nav class="footer-nav" aria-label="页脚导航">
+        {navLinks.map((link) => <a href={withBase(link.href)}>{link.label}</a>)}
+      </nav>
+
+      <div class="socials">
+        {socialLinks.map((social) => (
+          <a
+            class="social-link"
+            href={socialHref(social.href)}
+            target={social.external ? "_blank" : undefined}
+            rel={social.external ? "noopener noreferrer" : undefined}
+            aria-label={social.label}
+          >
+            <Icon name={social.icon} strokeWidth={1.6} />
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {year} {siteConfig.title}</span>
+      <span>
+        {siteConfig.footerCredit.text}{" "}
+        <a href={siteConfig.footerCredit.url} target="_blank" rel="noopener noreferrer">{siteConfig.footerCredit.name}</a>{" "}
+        {siteConfig.footerCredit.suffix}
+      </span>
+    </div>
+  </div>
+</footer>

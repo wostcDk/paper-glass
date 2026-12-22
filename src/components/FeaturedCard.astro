@@ -1,0 +1,31 @@
+---
+import Icon from "@components/Icon.astro";
+import { formatDate, type WritingSummary } from "@/lib/content";
+
+interface Props {
+  summary: WritingSummary;
+}
+
+const { summary } = Astro.props;
+---
+
+<article class="featured-card glass reveal">
+  <div class="featured-media">
+    {summary.cover && <img src={summary.cover} alt={`${summary.title} 的封面`} width="1600" height="1000" />}
+  </div>
+  <div class="featured-body">
+    <h3 class="featured-title">
+      <a href={summary.url}>{summary.title}</a>
+    </h3>
+    <p class="featured-excerpt">{summary.description}</p>
+    <div class="featured-foot">
+      <div class="meta-line">
+        <span class="entry-type">{summary.typeLabel}</span><span class="dot"></span>
+        <span>{summary.categoryLabel}</span><span class="dot"></span>
+        <time datetime={summary.date}>{formatDate(summary.date)}</time><span class="dot"></span>
+        <span>{summary.reading} 分钟阅读</span>
+      </div>
+      <span class="round-arrow" aria-hidden="true"><Icon name="arrowUpRight" /></span>
+    </div>
+  </div>
+</article>

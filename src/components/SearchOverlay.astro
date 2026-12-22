@@ -1,0 +1,27 @@
+---
+import Icon from "@components/Icon.astro";
+---
+
+<div class="search-layer" data-search-layer hidden>
+  <div class="search-scrim" data-search-close aria-hidden="true"></div>
+  <div class="search-panel glass-strong" role="dialog" aria-modal="true" aria-label="站内搜索">
+    <div class="search-bar">
+      <Icon name="search" />
+      <input
+        type="search"
+        placeholder="搜索文章、日记、笔记与页面…"
+        aria-label="搜索"
+        autocomplete="off"
+        spellcheck="false"
+        data-search-input
+      />
+      <kbd>ESC</kbd>
+    </div>
+    <div class="search-results" data-search-results role="listbox" aria-label="搜索结果"></div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>ESC</kbd> 关闭</span>
+    </div>
+  </div>
+</div>

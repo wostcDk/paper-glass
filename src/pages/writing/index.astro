@@ -1,0 +1,97 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import WritingRow from "@components/WritingRow.astro";
+import CalendarCard from "@components/CalendarCard.astro";
+import Icon from "@components/Icon.astro";
+import { CATEGORIES } from "@/config/taxonomy";
+import { withBase } from "@/lib/url";
+import { getTagCounts, getWritingEntries, getWritingSummaries } from "@/lib/content";
+import { buildActivityData } from "@/lib/activity";
+import { loadGithubActivity } from "@/lib/github";
+
+const entries = await getWritingEntries();
+const summaries = getWritingSummaries(entries);
+const summaryById = new Map(summaries.map((summary) => [summary.id, summary]));
+const tagCounts = getTagCounts(entries);
+const topTags = tagCounts.slice(0, 12);
+const categoryRows = Object.entries(CATEGORIES).map(([key, meta]) => ({
+  key,
+  ...meta,
+  count: entries.filter((entry) => entry.data.category === key).length
+}));
+const activity = buildActivityData(summaries, await loadGithubActivity());
+---
+
+<BaseLayout
+  title="文章"
+  description="文章、日记、随笔与笔记 — 你的名字的个人网站。"
+  pageData={{ activity }}
+>
+  <section class="page-head container">
+    <h1 class="page-title">文章<span class="full-stop">。</span></h1>
+  </section>
+
+  <div class="container writing-layout">
+    <div class="writing-main">
+      <div class="writing-toolbar reveal">
+        <div class="type-tabs glass" data-type-tabs role="group" aria-label="按内容类型筛选"></div>
+        <button class="search-trigger glass" type="button" data-search-open aria-label="搜索文章">
+          <Icon name="search" />
+          搜索文章
+          <kbd data-shortcut-hint>⌘K</kbd>
+        </button>
+      </div>
+
+      <div class="writing-filters reveal">
+        <div class="category-chips" data-category-chips role="group" aria-label="按分类筛选"></div>
+        <div class="writing-filter-meta">
+          <button class="active-tag" type="button" data-active-tag hidden aria-label="清除标签筛选"></button>
+          <span class="result-count" data-result-count aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="article-list" data-writing-list aria-live="polite">
+        {entries.map((entry) => (
+          <WritingRow summary={summaryById.get(entry.id)!} />
+        ))}
+      </div>
+      <div class="empty-state" data-writing-empty hidden>这里还没有内容，换个筛选条件试试。</div>
+      <nav class="pagination" data-pagination aria-label="文章分页"></nav>
+    </div>
+
+    <aside class="writing-rail" aria-label="文章侧栏">
+      <CalendarCard class="rail-card" />
+
+      <section class="rail-card glass" aria-labelledby="rail-category-title">
+        <div class="rail-head">
+          <h2 class="rail-title" id="rail-category-title">分类</h2>
+          <a class="rail-link" href={withBase("/categories/")}>全部 <Icon name="arrowRight" strokeWidth={1.8} /></a>
+        </div>
+        <ul class="rail-cats">
+          {categoryRows.map((category) => (
+            <li>
+              <a href={withBase(`/writing/?category=${category.key}`)}>
+                <span>{category.name}</span>
+                <span class="rail-count">{category.count}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="rail-card glass" aria-labelledby="rail-tag-title">
+        <div class="rail-head">
+          <h2 class="rail-title" id="rail-tag-title">标签</h2>
+          <a class="rail-link" href={withBase("/tags/")}>全部 <Icon name="arrowRight" strokeWidth={1.8} /></a>
+        </div>
+        <div class="rail-tags">
+          {topTags.map(({ tag, count }) => (
+            <a class="rail-tag" href={withBase(`/writing/?tag=${encodeURIComponent(tag)}`)}>
+              {tag}<span>{count}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    </aside>
+  </div>
+</BaseLayout>

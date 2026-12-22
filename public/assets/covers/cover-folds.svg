@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfbfc"/>
+      <stop offset=".48" stop-color="#e9e9ec"/>
+      <stop offset="1" stop-color="#bdbdc4"/>
+    </linearGradient>
+    <linearGradient id="backFold" x1=".05" y1=".2" x2=".95" y2=".8">
+      <stop offset="0" stop-color="#101013"/>
+      <stop offset=".35" stop-color="#313137"/>
+      <stop offset=".7" stop-color="#75757d"/>
+      <stop offset="1" stop-color="#d2d2d6"/>
+    </linearGradient>
+    <linearGradient id="frontFold" x1=".15" y1=".9" x2=".9" y2=".1">
+      <stop offset="0" stop-color="#a9a9b0"/>
+      <stop offset=".22" stop-color="#f4f4f5"/>
+      <stop offset=".48" stop-color="#ffffff"/>
+      <stop offset=".72" stop-color="#d4d4d8"/>
+      <stop offset="1" stop-color="#f7f7f8"/>
+    </linearGradient>
+    <linearGradient id="thinFold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+      <stop offset=".5" stop-color="#b3b3ba"/>
+      <stop offset="1" stop-color="#404046"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1=".2" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur60" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="60"/>
+    </filter>
+    <filter id="blur28" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <filter id="blur10" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".55"/>
+      </feComponentTransfer>
+    </filter>
+    <radialGradient id="vignette" cx=".46" cy=".42" r=".86">
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".3"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <ellipse cx="380" cy="110" rx="720" ry="420" fill="#fff" opacity=".9" filter="url(#blur60)"/>
+  <ellipse cx="1400" cy="880" rx="560" ry="340" fill="#2b2b30" opacity=".3" filter="url(#blur60)"/>
+
+  <!-- soft shadow cast by the ribbon -->
+  <path d="M-120 380 C 280 70 590 150 850 430 C 1080 680 1330 690 1720 350" fill="none" stroke="#050507" stroke-opacity=".42" stroke-width="160" filter="url(#blur28)"/>
+
+  <!-- dark underside of the fold -->
+  <path d="M-140 330 C 250 50 570 150 830 440 C 1060 700 1310 720 1720 390 L 1720 730 C 1320 990 1000 920 760 690 C 490 430 200 380 -140 640 Z" fill="url(#backFold)"/>
+
+  <!-- silver front ribbon -->
+  <path d="M-140 690 C 190 470 470 480 720 700 C 980 930 1290 900 1720 520 L 1720 1020 L -140 1020 Z" fill="url(#frontFold)"/>
+
+  <!-- soft highlight along the ribbon crest -->
+  <path d="M-60 648 C 220 464 476 493 712 690 C 975 908 1280 877 1680 540" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="42" filter="url(#blur10)"/>
+
+  <!-- thin secondary fold in the foreground -->
+  <path d="M-140 860 C 170 780 440 760 700 870 C 1000 998 1280 928 1720 720 L 1720 1020 L -140 1020 Z" fill="url(#thinFold)" opacity=".92"/>
+  <path d="M-140 860 C 170 780 440 760 700 870 C 1000 998 1280 928 1720 720" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="8" filter="url(#blur10)"/>
+
+  <!-- editorial sheen -->
+  <path d="M-140 690 C 190 470 470 480 720 700 C 980 930 1290 900 1720 520 L 1720 630 C 1310 1000 1000 1010 760 800 C 500 580 210 550 -140 810 Z" fill="url(#sheen)" opacity=".7"/>
+
+  <rect width="1600" height="1000" fill="url(#vignette)"/>
+  <rect width="1600" height="1000" filter="url(#grain)" opacity=".2" style="mix-blend-mode:soft-light"/>
+</svg>

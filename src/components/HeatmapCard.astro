@@ -1,0 +1,16 @@
+---
+interface Props {
+  compact?: boolean;
+  year?: number;
+}
+
+const { compact = false, year } = Astro.props;
+---
+
+<div
+  class:list={["record-card", "glass", { "record-card--compact": compact, "record-card--wide": !compact }]}
+  data-heatmap-card
+  data-year={year}
+  role="group"
+  aria-label="活跃热力图"
+></div>

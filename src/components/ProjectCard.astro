@@ -1,0 +1,35 @@
+---
+import Icon from "@components/Icon.astro";
+import type { ProjectSummary } from "@/lib/content";
+
+interface Props {
+  project: ProjectSummary;
+  delay?: number;
+}
+
+const { project, delay = 0 } = Astro.props;
+---
+
+<a
+  class="project-card glass reveal"
+  href={project.url}
+  aria-label={`查看项目 ${project.title}`}
+  style={delay ? `--reveal-delay: ${delay}s` : undefined}
+>
+  <div class="project-media">
+    <img src={project.cover} alt={`${project.title} 项目封面`} width="1600" height="1000" loading="lazy" />
+  </div>
+  <div class="project-body">
+    <div class="project-head">
+      <h3 class="project-title">{project.title}</h3>
+      <span class="project-year">{project.year}</span>
+    </div>
+    <p class="project-desc">{project.description}</p>
+    <div class="project-foot">
+      <div class="tag-row">
+        {project.tags.map((tag) => <span class="tag">{tag}</span>)}
+      </div>
+      <span class="round-arrow" aria-hidden="true"><Icon name="arrowUpRight" /></span>
+    </div>
+  </div>
+</a>

@@ -1,0 +1,22 @@
+---
+import Icon from "@components/Icon.astro";
+import { formatDate, type WritingSummary } from "@/lib/content";
+
+interface Props {
+  summary: WritingSummary;
+}
+
+const { summary } = Astro.props;
+---
+
+<a class="post-row" href={summary.url}>
+  <span class="post-aside">
+    <time class="post-date" datetime={summary.date}>{formatDate(summary.date)}</time>
+    <span class="post-type">{summary.typeLabel} · {summary.categoryLabel}</span>
+  </span>
+  <span class="post-main">
+    <span class="post-title">{summary.title}</span>
+    <span class="post-desc">{summary.description}</span>
+  </span>
+  <span class="round-arrow" aria-hidden="true"><Icon name="arrowUpRight" /></span>
+</a>

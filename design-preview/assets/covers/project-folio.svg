@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ededee"/>
+      <stop offset=".56" stop-color="#d9d9dc"/>
+      <stop offset="1" stop-color="#bdbdc3"/>
+    </linearGradient>
+    <linearGradient id="window" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdfdfd"/>
+      <stop offset="1" stop-color="#f0f0f2"/>
+    </linearGradient>
+    <linearGradient id="foldMini" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fafafa"/>
+      <stop offset=".5" stop-color="#c9c9cf"/>
+      <stop offset="1" stop-color="#5e5e66"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="44" stdDeviation="48" flood-color="#111113" flood-opacity=".32"/>
+    </filter>
+    <filter id="blur70" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="70"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <ellipse cx="1370" cy="180" rx="480" ry="300" fill="#fff" opacity=".7" filter="url(#blur70)"/>
+  <ellipse cx="110" cy="900" rx="420" ry="260" fill="#4b4b52" opacity=".22" filter="url(#blur70)"/>
+
+  <!-- browser window -->
+  <g filter="url(#shadow)">
+    <rect x="214" y="118" width="1172" height="780" rx="34" fill="url(#window)"/>
+    <rect x="214.75" y="118.75" width="1170.5" height="778.5" rx="33.25" fill="none" stroke="#fff" stroke-width="1.5"/>
+    <path d="M214 184 H1386" stroke="#111" stroke-opacity=".09" stroke-width="1.5"/>
+    <circle cx="258" cy="152" r="6" fill="#c8c8cd"/>
+    <circle cx="282" cy="152" r="6" fill="#d5d5d9"/>
+    <circle cx="306" cy="152" r="6" fill="#e0e0e3"/>
+    <rect x="592" y="140" width="418" height="24" rx="12" fill="#f1f1f3"/>
+    <circle cx="614" cy="152" r="4" fill="#b4b4ba"/>
+
+    <!-- mini website nav -->
+    <text x="276" y="252" font-family="'Inter', sans-serif" font-size="30" font-weight="680" fill="#131315" letter-spacing="-0.04em">folio.</text>
+    <g font-family="'Noto Sans SC', sans-serif" font-size="17" fill="#717178">
+      <text x="950" y="249">首页</text>
+      <text x="1022" y="249">文章</text>
+      <text x="1094" y="249">项目</text>
+      <text x="1166" y="249">关于</text>
+    </g>
+    <circle cx="1312" cy="243" r="17" fill="#111113"/>
+    <path d="M1305 243 H1319 M1313 237 L1319 243 L1313 249" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- mini hero copy -->
+    <text x="274" y="386" font-family="'Noto Sans SC', sans-serif" font-size="82" font-weight="650" fill="#111113" letter-spacing="-0.06em">做简单的东西，</text>
+    <text x="274" y="482" font-family="'Noto Sans SC', sans-serif" font-size="82" font-weight="650" fill="#111113" letter-spacing="-0.06em">过具体的生活。</text>
+    <text x="278" y="546" font-family="'Noto Sans SC', sans-serif" font-size="22" fill="#6b6b72">一名独立开发者与写作者的私人角落。</text>
+    <rect x="276" y="590" width="154" height="50" rx="25" fill="#111113"/>
+    <text x="306" y="622" font-family="'Noto Sans SC', sans-serif" font-size="18" fill="#fff">阅读文章</text>
+    <path d="M390 616 H404 M398 610 L404 616 L398 622" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="448" y="590" width="142" height="50" rx="25" fill="none" stroke="#111" stroke-opacity=".16" stroke-width="1.5"/>
+    <text x="480" y="622" font-family="'Noto Sans SC', sans-serif" font-size="18" fill="#1b1b1e">查看项目</text>
+
+    <!-- mini visual tile -->
+    <rect x="920" y="308" width="386" height="376" rx="30" fill="url(#foldMini)"/>
+    <path d="M920 540 C 1000 430 1080 470 1150 540 C 1210 600 1260 580 1306 520 L 1306 684 L 920 684 Z" fill="#f1f1f3" opacity=".9"/>
+    <path d="M920 596 C 1000 520 1070 540 1134 594 C 1190 642 1240 636 1306 586" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="14" filter="url(#blur70)"/>
+    <circle cx="1212" cy="416" r="64" fill="#161619"/>
+    <circle cx="1200" cy="404" r="20" fill="#fff" opacity=".22"/>
+    <rect x="998" y="360" width="118" height="30" rx="15" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".45"/>
+    <text x="1018" y="380" font-family="'Noto Sans SC', sans-serif" font-size="14" fill="#fff">精选作品</text>
+
+    <!-- mini list -->
+    <path d="M276 710 H840" stroke="#111" stroke-opacity=".12" stroke-width="1.5"/>
+    <text x="276" y="750" font-family="'Noto Sans SC', sans-serif" font-size="20" font-weight="550" fill="#1a1a1d">把复杂留给自己，把简单留给用户</text>
+    <text x="276" y="786" font-family="'Inter', 'Noto Sans SC', sans-serif" font-size="14" fill="#94949a">设计 · 2026.12.18 · 8 分钟</text>
+    <path d="M776 732 L790 746 L776 760" fill="none" stroke="#4c4c52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <rect width="1600" height="1000" filter="url(#grain)" opacity=".22" style="mix-blend-mode:multiply"/>
+</svg>

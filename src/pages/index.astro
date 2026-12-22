@@ -1,0 +1,181 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import FeaturedCard from "@components/FeaturedCard.astro";
+import PostRow from "@components/PostRow.astro";
+import ProjectCard from "@components/ProjectCard.astro";
+import HeatmapCard from "@components/HeatmapCard.astro";
+import Icon from "@components/Icon.astro";
+import { siteConfig, socialLinks } from "@/config/site";
+import { withBase } from "@/lib/url";
+import {
+  getFeaturedEntry,
+  getHomeRecentEntries,
+  getProjectEntries,
+  getWritingEntries,
+  getWritingSummaries,
+  toProjectSummary,
+  toWritingSummary
+} from "@/lib/content";
+import { buildActivityData } from "@/lib/activity";
+import { loadGithubActivity } from "@/lib/github";
+
+const entries = await getWritingEntries();
+const summaries = getWritingSummaries(entries);
+const featuredEntry = getFeaturedEntry(entries);
+const featured = featuredEntry ? toWritingSummary(featuredEntry) : summaries[0];
+const recent = getHomeRecentEntries(entries).map(toWritingSummary);
+const projects = (await getProjectEntries()).slice(0, 3).map(toProjectSummary);
+const activity = buildActivityData(summaries, await loadGithubActivity());
+const quickStats = [
+  { value: activity.stats.published, label: "已发布" },
+  { value: activity.stats.activeDays, label: "活跃天数" },
+  { value: activity.stats.longest, label: "最长连续" },
+  { value: activity.stats.categories, label: "覆盖分类" }
+];
+const socialHref = (href: string) => (href.startsWith("/") ? withBase(href) : href);
+---
+
+<BaseLayout pageData={{ activity }}>
+  <!-- Hero -->
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div class="hero-copy reveal">
+        <h1 id="hero-title">
+          <span class="hero-line">你好，我是</span>
+          <span class="hero-line"><span class="hero-name">{siteConfig.title}</span><span class="full-stop">。</span></span>
+        </h1>
+        <p class="hero-lead">{siteConfig.intro}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={withBase("/writing/")}>
+            阅读文章
+            <Icon name="arrowRight" strokeWidth={1.8} />
+          </a>
+          <a class="btn btn-glass" href={withBase("/projects/")}>看看项目</a>
+        </div>
+      </div>
+
+      <aside class="hero-side reveal" style="--reveal-delay: 0.12s" aria-label="近况">
+        <div class="now-card glass">
+          <div class="now-profile">
+            <div class="avatar" aria-hidden="true">{siteConfig.monogram}</div>
+            <div class="now-name">
+              <strong>{siteConfig.title}</strong>
+              <span>{siteConfig.role}</span>
+            </div>
+            <a class="now-more" href={withBase("/about/")} aria-label="更多关于我">
+              <Icon name="arrowUpRight" />
+            </a>
+          </div>
+          <div class="now-rule"></div>
+          <p class="now-kicker">现在</p>
+          <ul class="now-list">
+            {siteConfig.now.map((item) => (
+              <li><span>{item.label}</span><strong>{item.value}</strong></li>
+            ))}
+          </ul>
+          <div class="now-rule"></div>
+          <div class="now-contact">
+            <a class="now-mail" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+            <div class="socials">
+              {socialLinks.map((social) => (
+                <a
+                  class="social-link"
+                  href={socialHref(social.href)}
+                  target={social.external ? "_blank" : undefined}
+                  rel={social.external ? "noopener noreferrer" : undefined}
+                  aria-label={social.label}
+                >
+                  <Icon name={social.icon} strokeWidth={1.6} />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Writing -->
+  <section class="home-section container" id="writing" aria-labelledby="writing-title">
+    <div class="section-head reveal">
+      <h2 id="writing-title">精选文章</h2>
+      <a class="text-link" href={withBase("/writing/")}>
+        全部文章
+        <Icon name="arrowRight" strokeWidth={1.8} />
+      </a>
+    </div>
+
+    {featured && <FeaturedCard summary={featured} />}
+
+    <div class="post-list reveal" style="--reveal-delay: 0.08s">
+      {recent.map((entry) => <PostRow summary={entry} />)}
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="home-section container" id="projects" aria-labelledby="projects-title">
+    <div class="section-head reveal">
+      <h2 id="projects-title">项目</h2>
+      <a class="text-link" href={withBase("/projects/")}>
+        全部项目
+        <Icon name="arrowRight" strokeWidth={1.8} />
+      </a>
+    </div>
+    <div class="project-grid">
+      {projects.map((project, index) => (
+        <ProjectCard project={project} delay={index * 0.08} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Activity -->
+  <section class="home-section container" id="activity" aria-labelledby="activity-title">
+    <div class="section-head reveal">
+      <h2 id="activity-title">记录</h2>
+      <a class="text-link" href={withBase("/activity/")}>
+        全部记录
+        <Icon name="arrowRight" strokeWidth={1.8} />
+      </a>
+    </div>
+    <div class="record-grid reveal">
+      <HeatmapCard compact year={activity.latestYear} />
+      <div class="record-quick glass" data-quick-stats>
+        <div class="quick-stats-grid">
+          {quickStats.map((item) => (
+            <div class="quick-stat">
+              <strong>{item.value}</strong>
+              <span>{item.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="home-section home-section--last container" id="about" aria-labelledby="about-title">
+    <div class="section-head reveal">
+      <h2 id="about-title">关于</h2>
+    </div>
+    <div class="about-panel reveal">
+      <figure class="about-portrait">
+        <img src={withBase(siteConfig.about.portrait)} alt={siteConfig.about.portraitAlt} width="1200" height="1500" loading="lazy" />
+        <figcaption class="photo-note">
+          <Icon name="image" strokeWidth={1.6} />
+          {siteConfig.about.portraitNote}
+        </figcaption>
+      </figure>
+      <div class="about-copy">
+        <p class="about-statement">{siteConfig.about.statement[0]}<br />{siteConfig.about.statement[1]}</p>
+        <p class="about-text">{siteConfig.about.homeSummary}</p>
+        <div class="about-actions">
+          <a class="btn btn-light" href={withBase("/about/")}>
+            更多关于我
+            <Icon name="arrowRight" strokeWidth={1.8} />
+          </a>
+          <a class="text-link" href={`mailto:${siteConfig.email}`}>写封邮件</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

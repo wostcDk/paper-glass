@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f3f5" />
+    <meta name="description" content="文章、日记、随笔与笔记 — 你的名字的个人网站。设计预览，内容均为示例占位。" />
+    <title>文章 — 你的名字</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      document.documentElement.classList.add("has-js");
+      (function () {
+        try {
+          var k = "paper-glass-theme";
+          var s = localStorage.getItem(k);
+          var t = s === "light" || s === "dark" ? s : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.dataset.theme = t;
+        } catch (e) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body class="page-writing" data-nav="writing">
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient-orb orb-a"></span>
+      <span class="ambient-orb orb-b"></span>
+    </div>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <div data-site-header></div>
+
+    <main id="main">
+      <section class="page-head container">
+        <h1 class="page-title">文章<span class="full-stop">。</span></h1>
+      </section>
+
+      <div class="container writing-layout">
+        <div class="writing-main">
+          <div class="writing-toolbar reveal">
+            <div class="type-tabs glass" data-type-tabs role="group" aria-label="按内容类型筛选"></div>
+            <button class="search-trigger glass" type="button" data-search-open aria-label="搜索文章">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+              搜索文章
+              <kbd data-shortcut-hint>⌘K</kbd>
+            </button>
+          </div>
+
+          <div class="writing-filters reveal">
+            <div class="category-chips" data-category-chips role="group" aria-label="按分类筛选"></div>
+            <div class="writing-filter-meta">
+              <button class="active-tag" type="button" data-active-tag hidden aria-label="清除标签筛选"></button>
+              <span class="result-count" data-result-count aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="article-list" data-writing-list aria-live="polite"></div>
+          <div class="empty-state" data-writing-empty hidden>这里还没有内容，换个筛选条件试试。</div>
+          <nav class="pagination" data-pagination aria-label="文章分页"></nav>
+        </div>
+
+        <aside class="writing-rail" aria-label="文章侧栏">
+          <div class="record-card glass rail-card" data-calendar-card data-month="2026-12" role="group" aria-label="日历"></div>
+
+          <section class="rail-card glass" aria-labelledby="rail-category-title">
+            <div class="rail-head">
+              <h2 class="rail-title" id="rail-category-title">分类</h2>
+              <a class="rail-link" href="categories.html">全部 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <ul class="rail-cats" data-rail-categories></ul>
+          </section>
+
+          <section class="rail-card glass" aria-labelledby="rail-tag-title">
+            <div class="rail-head">
+              <h2 class="rail-title" id="rail-tag-title">标签</h2>
+              <a class="rail-link" href="tags.html">全部 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <div class="rail-tags" data-rail-tags></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <div data-site-footer></div>
+
+    <div data-site-search></div>
+
+    <script src="assets/data.js"></script>
+    <script src="assets/chrome.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>

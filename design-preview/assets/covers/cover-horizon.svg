@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbfbfc"/>
+      <stop offset=".42" stop-color="#e9e9ec"/>
+      <stop offset=".72" stop-color="#c8c8ce"/>
+      <stop offset="1" stop-color="#92929a"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".74" stop-color="#fafafa"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9a9b0"/>
+      <stop offset="1" stop-color="#8e8e96"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#696970"/>
+      <stop offset="1" stop-color="#404046"/>
+    </linearGradient>
+    <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#28282c"/>
+      <stop offset="1" stop-color="#09090b"/>
+    </linearGradient>
+    <filter id="blur55" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="55"/>
+    </filter>
+    <filter id="blur20" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".62"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+
+  <!-- soft sun and mist -->
+  <circle cx="1050" cy="394" r="190" fill="url(#sun)" opacity=".9"/>
+  <circle cx="1050" cy="394" r="86" fill="#fff" opacity=".95"/>
+  <ellipse cx="1050" cy="560" rx="560" ry="96" fill="#fff" opacity=".44" filter="url(#blur55)"/>
+  <path d="M-80 560 C 250 470 500 500 790 560" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="100" filter="url(#blur55)"/>
+  <path d="M920 596 C 1160 520 1380 530 1680 610" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="90" filter="url(#blur55)"/>
+
+  <!-- far hills -->
+  <path d="M-80 680 C 200 580 410 570 610 630 C 820 692 980 630 1150 584 C 1340 532 1480 560 1680 640 L1680 1020 L-80 1020 Z" fill="url(#hillFar)" opacity=".72"/>
+  <path d="M-80 744 C 220 670 470 640 690 684 C 930 732 1150 640 1390 654 C 1510 662 1610 690 1680 724 L1680 1020 L-80 1020 Z" fill="url(#hillMid)"/>
+
+  <!-- mist strip -->
+  <path d="M-100 760 C 300 700 620 720 900 760 C 1180 802 1440 756 1700 720" fill="none" stroke="#f0f0f2" stroke-opacity=".38" stroke-width="66" filter="url(#blur20)"/>
+
+  <!-- near hill -->
+  <path d="M-80 840 C 220 744 500 750 760 808 C 1000 860 1220 860 1480 792 C 1570 768 1640 758 1680 766 L1680 1020 L-80 1020 Z" fill="url(#hillNear)"/>
+  <path d="M-80 840 C 220 744 500 750 760 808 C 1000 860 1220 860 1480 792" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="3"/>
+
+  <!-- a single thin line, a distant bird -->
+  <path d="M420 372 C 458 354 482 354 512 370 M 512 370 C 540 350 568 350 598 368" fill="none" stroke="#55555d" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
+  <path d="M 1210 252 C 1230 242 1246 242 1264 252 M 1264 252 C 1280 240 1298 240 1314 250" fill="none" stroke="#77777f" stroke-width="1.7" stroke-linecap="round" opacity=".45"/>
+
+  <rect width="1600" height="1000" filter="url(#grain)" opacity=".34" style="mix-blend-mode:soft-light"/>
+</svg>

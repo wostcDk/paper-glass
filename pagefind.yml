@@ -1,0 +1,8 @@
+# Pagefind 1.6 — force Chinese segmentation for a Chinese-language site.
+# Use ISO 639-1 "zh" (not "zh-CN"). Without this, headings with Chinese text
+# are indexed as zh-cn and matching falls back to character-level search.
+force_language: zh
+exclude_selectors:
+  - "[data-pagefind-ignore]"
+  - "nav"
+  - "footer"

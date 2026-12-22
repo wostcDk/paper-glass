@@ -1,0 +1,150 @@
+---
+import Icon from "@components/Icon.astro";
+import { siteConfig, socialLinks } from "@/config/site";
+import { stripBase, withBase } from "@/lib/url";
+
+const pathname = stripBase(Astro.url.pathname).replace(/\/+$/, "") || "/";
+const section =
+  pathname === "/"
+    ? "home"
+    : pathname === "/writing" || pathname.startsWith("/writing/") || pathname.startsWith("/categories") || pathname.startsWith("/archive") || pathname.startsWith("/tags")
+      ? "writing"
+      : pathname.startsWith("/projects")
+        ? "projects"
+        : pathname.startsWith("/activity")
+          ? "activity"
+          : pathname.startsWith("/about")
+            ? "about"
+            : "";
+
+const articleLinks = [
+  { key: "all", label: "全部文章", href: "/writing/", icon: "file" },
+  { key: "categories", label: "分类", href: "/categories/", icon: "grid" },
+  { key: "diary", label: "日记", href: "/writing/?type=diary", icon: "calendar" },
+  { key: "essay", label: "随笔", href: "/writing/?type=essay", icon: "pen" },
+  { key: "note", label: "笔记", href: "/writing/?type=note", icon: "note" },
+  { key: "archive", label: "归档", href: "/archive/", icon: "archive" },
+  { key: "tags", label: "标签", href: "/tags/", icon: "tag" }
+];
+
+const activeArticleSub: Record<string, boolean> = {
+  all: pathname === "/writing" && !Astro.url.search,
+  categories: pathname.startsWith("/categories"),
+  archive: pathname === "/archive",
+  tags: pathname === "/tags"
+};
+
+const recordLinks = [
+  { key: "all", label: "全部记录", href: "/activity/", icon: "activity" },
+  { key: "calendar", label: "日历", href: "/activity/#calendar", icon: "calendar" },
+  { key: "heatmap", label: "热力图", href: "/activity/#heatmap", icon: "heat" }
+];
+
+const isCurrent = (key: string) => section === key;
+const socialHref = (href: string) => (href.startsWith("/") ? withBase(href) : href);
+---
+
+<header class="site-header" data-header>
+  <nav class="nav glass" aria-label="主导航">
+    <a class="brand" href={withBase("/")} aria-label={`${siteConfig.title} · 首页`}>
+      <span class="brand-mark" aria-hidden="true">{siteConfig.monogram}</span>
+      <span class="brand-name">{siteConfig.title}</span>
+      <span class="brand-dot" aria-hidden="true"></span>
+    </a>
+
+    <div class="nav-links">
+      <a href={withBase("/")} aria-current={isCurrent("home") ? "page" : undefined}>首页</a>
+
+      <div class:list={["nav-item", "has-dropdown", { "is-current": isCurrent("writing") }]} data-dropdown>
+        <a class="nav-link" href={withBase("/writing/")} aria-current={isCurrent("writing") ? "true" : undefined}>文章</a>
+        <button class="nav-caret" type="button" aria-label="展开文章菜单" aria-expanded="false" aria-haspopup="true" aria-controls="menu-articles">
+          <Icon name="chevronDown" />
+        </button>
+        <div class="nav-dropdown glass-strong" id="menu-articles" data-dropdown-menu>
+          {articleLinks.map((item) => (
+            <a href={withBase(item.href)} aria-current={activeArticleSub[item.key] ? "page" : undefined}>
+              <Icon name={item.icon} />
+              <span>{item.label}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <a href={withBase("/projects/")} aria-current={isCurrent("projects") ? "page" : undefined}>项目</a>
+
+      <div class:list={["nav-item", "has-dropdown", { "is-current": isCurrent("activity") }]} data-dropdown>
+        <a class="nav-link" href={withBase("/activity/")} aria-current={isCurrent("activity") ? "true" : undefined}>记录</a>
+        <button class="nav-caret" type="button" aria-label="展开记录菜单" aria-expanded="false" aria-haspopup="true" aria-controls="menu-records">
+          <Icon name="chevronDown" />
+        </button>
+        <div class="nav-dropdown glass-strong" id="menu-records" data-dropdown-menu>
+          {recordLinks.map((item) => (
+            <a href={withBase(item.href)}>
+              <Icon name={item.icon} />
+              <span>{item.label}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <a href={withBase("/about/")} aria-current={isCurrent("about") ? "page" : undefined}>关于</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="搜索" title="搜索 (⌘K)">
+        <Icon name="search" strokeWidth={1.7} />
+      </button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换到暗色模式" title="切换到暗色模式">
+        <Icon name="moon" class="icon-moon" />
+        <Icon name="sun" class="icon-sun" />
+      </button>
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="icon-menu"><Icon name="menu" /></span>
+        <span class="icon-close"><Icon name="close" /></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu glass" id="mobile-menu" data-mobile-menu hidden>
+    <a class="mobile-menu-link" href={withBase("/")} aria-current={isCurrent("home") ? "page" : undefined}>首页 <Icon name="arrowUpRight" /></a>
+
+    <div class:list={["mobile-menu-group", { "is-current": isCurrent("writing") }]}>
+      <a class="mobile-menu-link mobile-menu-group-title" href={withBase("/writing/")} aria-current={isCurrent("writing") ? "true" : undefined}>文章 <Icon name="arrowUpRight" /></a>
+      <div class="mobile-menu-sub">
+        {articleLinks.map((item) => (
+          <a href={withBase(item.href)} aria-current={activeArticleSub[item.key] ? "page" : undefined}>{item.label}</a>
+        ))}
+      </div>
+    </div>
+
+    <a class="mobile-menu-link" href={withBase("/projects/")} aria-current={isCurrent("projects") ? "page" : undefined}>项目 <Icon name="arrowUpRight" /></a>
+
+    <div class:list={["mobile-menu-group", { "is-current": isCurrent("activity") }]}>
+      <a class="mobile-menu-link mobile-menu-group-title" href={withBase("/activity/")} aria-current={isCurrent("activity") ? "true" : undefined}>记录 <Icon name="arrowUpRight" /></a>
+      <div class="mobile-menu-sub">
+        {recordLinks.map((item) => (
+          <a href={withBase(item.href)}>{item.label}</a>
+        ))}
+      </div>
+    </div>
+
+    <a class="mobile-menu-link" href={withBase("/about/")} aria-current={isCurrent("about") ? "page" : undefined}>关于 <Icon name="arrowUpRight" /></a>
+
+    <div class="mobile-menu-foot">
+      <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+      <div class="socials">
+        {socialLinks.slice(0, 3).map((social) => (
+          <a
+            class="social-link"
+            href={socialHref(social.href)}
+            target={social.external ? "_blank" : undefined}
+            rel={social.external ? "noopener noreferrer" : undefined}
+            aria-label={social.label}
+          >
+            <Icon name={social.icon} strokeWidth={1.6} />
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</header>

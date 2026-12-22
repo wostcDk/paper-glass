@@ -1,0 +1,19 @@
+---
+import Icon from "@components/Icon.astro";
+
+interface Props {
+  title: string;
+  url: string;
+  date: string;
+  typeLabel: string;
+}
+
+const { title, url, date, typeLabel } = Astro.props;
+---
+
+<a class="archive-row" href={url}>
+  <time class="archive-date" datetime={date}>{date.slice(5).replace("-", ".")}</time>
+  <span class="archive-type">{typeLabel}</span>
+  <span class="archive-title">{title}</span>
+  <span class="archive-arrow" aria-hidden="true"><Icon name="arrowUpRight" /></span>
+</a>

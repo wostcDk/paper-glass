@@ -1,0 +1,32 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ProjectCard from "@components/ProjectCard.astro";
+import Icon from "@components/Icon.astro";
+import { getProjectEntries, toProjectSummary } from "@/lib/content";
+
+const projects = (await getProjectEntries()).map(toProjectSummary);
+---
+
+<BaseLayout title="项目" description="项目 — 你的名字的个人网站。">
+  <section class="page-head container">
+    <h1 class="page-title">项目<span class="full-stop">。</span></h1>
+  </section>
+
+  <div class="container">
+    <div class="projects-grid">
+      {projects.map((project, index) => (
+        <ProjectCard project={project} delay={index * 0.06} />
+      ))}
+
+      <a class="more-card reveal" href="https://github.com/" target="_blank" rel="noopener noreferrer" style="--reveal-delay: 0.18s">
+        <div>
+          <p class="more-title">更多项目，<br />在 GitHub 上。</p>
+          <span class="more-link">
+            前往 GitHub
+            <Icon name="arrowUpRight" strokeWidth={1.8} />
+          </span>
+        </div>
+      </a>
+    </div>
+  </div>
+</BaseLayout>

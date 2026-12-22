@@ -1,0 +1,102 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Icon from "@components/Icon.astro";
+import { siteConfig, socialLinks } from "@/config/site";
+import { withBase } from "@/lib/url";
+
+const { about } = siteConfig;
+const socialHref = (href: string) => (href.startsWith("/") ? withBase(href) : href);
+---
+
+<BaseLayout title="关于" description="关于 — 你的名字的个人网站。">
+  <section class="about-intro container">
+    <div class="reveal">
+      <h1 class="about-big">{about.statement[0]}<br /><span class="text-soft">{about.statement[1]}</span></h1>
+      <div class="about-prose">
+        <p>我是<strong>{siteConfig.title}</strong>，一名独立开发者与写作者。过去几年，我做过产品设计，也写过前端与 iOS；现在更想安静地做一些自己真正会用的小工具。</p>
+        {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <div class="about-socials">
+        {socialLinks.map((social) => (
+          <a
+            class="about-social-link"
+            href={socialHref(social.href)}
+            target={social.external ? "_blank" : undefined}
+            rel={social.external ? "noopener noreferrer" : undefined}
+          >
+            <Icon name={social.icon} strokeWidth={1.6} />
+            {social.label === "邮箱" ? siteConfig.email : social.label}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <figure class="about-photo glass reveal" style="--reveal-delay: 0.1s">
+      <img src={withBase(about.portrait)} alt={about.portraitAlt} width="1200" height="1500" />
+      <figcaption class="photo-note">
+        <Icon name="image" strokeWidth={1.6} />
+        {about.portraitNote}
+      </figcaption>
+    </figure>
+  </section>
+
+  <div class="container">
+    <div class="about-facts">
+      <section class="fact-card glass reveal">
+        <h2 class="fact-title">现在</h2>
+        <ul class="fact-list">
+          {about.facts.now.map((item) => (
+            <li><span>{item.label}</span><strong>{item.value}</strong></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="fact-card glass reveal" style="--reveal-delay: 0.07s">
+        <h2 class="fact-title">经历</h2>
+        <ol class="timeline">
+          {about.facts.timeline.map((item) => (
+            <li>
+              <time>{item.time}</time>
+              <strong>{item.title}</strong>
+              <span>{item.detail}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="fact-card glass reveal" style="--reveal-delay: 0.14s">
+        <h2 class="fact-title">关注</h2>
+        <div class="fact-tags">
+          {about.facts.focus.map((tag) => <span class="tag">{tag}</span>)}
+        </div>
+        <p class="fact-note">{about.facts.focusNote}</p>
+      </section>
+    </div>
+
+    <section class="contact-panel reveal" aria-labelledby="contact-title">
+      <div class="contact-copy">
+        <h2 class="contact-title" id="contact-title">{about.contactTitle}</h2>
+        <p class="contact-text">{about.contactText}</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-light" href={`mailto:${siteConfig.email}`}>
+          写封邮件
+          <Icon name="arrowRight" strokeWidth={1.8} />
+        </a>
+        <div class="socials">
+          {socialLinks.filter((social) => social.label !== "邮箱").map((social) => (
+            <a
+              class="social-link"
+              href={socialHref(social.href)}
+              target={social.external ? "_blank" : undefined}
+              rel={social.external ? "noopener noreferrer" : undefined}
+              aria-label={social.label}
+            >
+              <Icon name={social.icon} strokeWidth={1.6} />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

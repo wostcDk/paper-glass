@@ -1,0 +1,9 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["record-card", "glass", className]} data-calendar-card role="group" aria-label="日历"></div>

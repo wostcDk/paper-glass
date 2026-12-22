@@ -1,0 +1,115 @@
+---
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import SearchOverlay from "@components/SearchOverlay.astro";
+import { siteConfig } from "@/config/site";
+import { withBase } from "@/lib/url";
+import "@/styles/global.css";
+import interFont from "@/assets/fonts/inter-latin-variable.woff2?url";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  ogType?: "website" | "article";
+  pageData?: unknown;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = siteConfig.description,
+  image,
+  ogType = "website",
+  pageData,
+  jsonLd,
+  noindex = false
+} = Astro.props;
+
+const pageTitle = title ? `${title} — ${siteConfig.title}` : `${siteConfig.title} — 个人网站`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://example.com").href;
+const ogImage = image ? new URL(image.startsWith("http") ? image : withBase(image), Astro.site ?? "https://example.com").href : undefined;
+const base = import.meta.env.BASE_URL;
+const dataJson = pageData ? JSON.stringify(pageData).replace(/</g, "\\u003c") : "";
+const websiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteConfig.title,
+  url: new URL(withBase("/"), Astro.site ?? "https://example.com").href,
+  description: siteConfig.description,
+  inLanguage: "zh-CN",
+  author: {
+    "@type": "Person",
+    name: siteConfig.author,
+    url: new URL(withBase("/about/"), Astro.site ?? "https://example.com").href
+  }
+};
+const allJsonLd = [websiteLd, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-base={base}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#f3f3f5" />
+    <meta name="author" content={siteConfig.author} />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${siteConfig.title} · RSS`} href={withBase("/rss.xml")} />
+    <link rel="preload" href={interFont} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={siteConfig.title} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+
+    <title>{pageTitle}</title>
+
+    <script is:inline>
+      document.documentElement.classList.add("has-js");
+      (function () {
+        try {
+          var k = "paper-glass-theme";
+          var s = localStorage.getItem(k);
+          var t = s === "light" || s === "dark" ? s : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.dataset.theme = t;
+        } catch (e) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+    <slot name="head" />
+    <script type="application/ld+json" set:html={JSON.stringify(allJsonLd)} />
+    {dataJson && <script type="application/json" id="page-data" set:html={dataJson} />}
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient-orb orb-a"></span>
+      <span class="ambient-orb orb-b"></span>
+    </div>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <SearchOverlay />
+
+    <script>
+      import "../scripts/main.js";
+    </script>
+  </body>
+</html>
